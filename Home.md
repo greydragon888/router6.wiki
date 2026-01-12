@@ -104,14 +104,14 @@ function Content() {
 
 ## Packages
 
-| Package                                                                  | Description                                  |
-| ------------------------------------------------------------------------ | -------------------------------------------- |
-| [`router6`](./router6)                                                   | Core router implementation                   |
-| [`react-router6`](./react-router6)                                       | React bindings (provider, hooks, components) |
-| [`router6-plugin-browser`](./router6-plugin-browser)                     | Browser history and URL synchronization      |
-| [`router6-plugin-logger`](./router6-plugin-logger)                       | Logging plugin for debugging                 |
-| [`router6-plugin-persistent-params`](./router6-plugin-persistent-params) | Persist parameters across navigations        |
-| [`router6-helpers`](./router6-helpers)                                   | Helper utilities                             |
+| Package                                                                  | Description                                                                                     |
+| ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| `router6`                                                                | Core router implementation — see [createRouter](./createRouter)                                 |
+| `react-router6`                                                          | React bindings — see [RouterProvider](./RouterProvider), [useRoute](./useRoute), [Link](./Link) |
+| [`router6-plugin-browser`](./router6-plugin-browser)                     | Browser history and URL synchronization                                                         |
+| [`router6-plugin-logger`](./router6-plugin-logger)                       | Logging plugin for debugging                                                                    |
+| [`router6-plugin-persistent-params`](./router6-plugin-persistent-params) | Persist parameters across navigations                                                           |
+| `router6-helpers`                                                        | Helper utilities                                                                                |
 
 ## Documentation Structure
 
@@ -257,4 +257,3 @@ See the migration sections in individual API documentation for detailed guidance
 ## License
 
 MIT
-

@@ -15,20 +15,24 @@
 ## Core Router (router6)
 
 ### Factory
+
 - [createRouter](./createRouter)
 
 ### Router Lifecycle
+
 - [start](./start)
 - [stop](./stop)
 - [isStarted](./isStarted)
 - [isActive](./isActive)
 
 ### Navigation
+
 - [navigate](./navigate)
 - [navigateToDefault](./navigateToDefault)
 - [isNavigating](./isNavigating)
 
 ### State Management
+
 - [getState](./getState)
 - [getPreviousState](./getPreviousState)
 - [setState](./setState)
@@ -40,6 +44,7 @@
 - [areStatesDescendants](./areStatesDescendants)
 
 ### Routes
+
 - [addRoute](./addRoute)
 - [removeRoute](./removeRoute)
 - [clearRoutes](./clearRoutes)
@@ -50,16 +55,19 @@
 - [clone](./clone)
 
 ### Root Path
+
 - [setRootPath](./setRootPath)
 - [getRootPath](./getRootPath)
 
 ### URL Utilities
+
 - [buildPath](./buildPath)
 - [matchPath](./matchPath)
 - [isActiveRoute](./isActiveRoute)
 - [shouldUpdateNode](./shouldUpdateNode)
 
 ### Route Lifecycle (Guards)
+
 - [canActivate](./canActivate)
 - [canDeactivate](./canDeactivate)
 - [clearCanActivate](./clearCanActivate)
@@ -68,10 +76,12 @@
 - [getLifecycleFunctions](./getLifecycleFunctions)
 
 ### Options
+
 - [getOptions](./getOptions)
 - [setOption](./setOption)
 
 ### Dependencies
+
 - [getDependency](./getDependency)
 - [getDependencies](./getDependencies)
 - [setDependency](./setDependency)
@@ -81,16 +91,19 @@
 - [resetDependencies](./resetDependencies)
 
 ### Middleware
+
 - [useMiddleware](./useMiddleware)
 - [clearMiddleware](./clearMiddleware)
 - [getMiddlewareFactories](./getMiddlewareFactories)
 - [getMiddlewareFunctions](./getMiddlewareFunctions)
 
 ### Plugins
+
 - [usePlugin](./usePlugin)
 - [getPlugins](./getPlugins)
 
 ### Events & Observable
+
 - [subscribe](./subscribe)
 - [addEventListener](./addEventListener)
 - [removeEventListener](./removeEventListener)
@@ -102,14 +115,17 @@
 ## React Integration (react-router6)
 
 ### Provider
+
 - [RouterProvider](./RouterProvider)
 
 ### Hooks
+
 - [useRouter](./useRouter)
 - [useRoute](./useRoute)
 - [useRouteNode](./useRouteNode)
 
 ### Components
+
 - [Link](./Link)
 - [BaseLink](./BaseLink)
 - [ConnectedLink](./ConnectedLink)
@@ -119,12 +135,15 @@
 ## Plugins
 
 ### Browser Plugin
+
 - [router6-plugin-browser](./router6-plugin-browser)
 
 ### Logger Plugin
+
 - [router6-plugin-logger](./router6-plugin-logger)
 
 ### Persistent Params
+
 - [router6-plugin-persistent-params](./router6-plugin-persistent-params)
 
 ---
@@ -132,13 +151,15 @@
 ## Reference
 
 ### Types
-- [State](./types/State)
-- [Route](./types/Route)
-- [RouterOptions](./types/RouterOptions)
-- [NavigationOptions](./types/NavigationOptions)
+
+- [State](./State)
+- [Route](./Route)
+- [RouterOptions](./RouterOptions)
+- [NavigationOptions](./NavigationOptions)
+- [RouterError](./RouterError)
 
 ### Error Codes
-- [RouterError](./types/RouterError)
+
 - [Error Codes Reference](./error-codes)
 
 ---
