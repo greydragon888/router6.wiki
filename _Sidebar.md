@@ -112,7 +112,7 @@
 
 ---
 
-## React Integration (react-router6)
+## React Integration (router6-react)
 
 ### Provider
 

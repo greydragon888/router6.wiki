@@ -24,7 +24,7 @@ Router6 is a complete rewrite and evolution of [router5](https://router5.js.org/
 npm install router6
 
 # React bindings
-npm install react-router6
+npm install router6-react
 
 # Browser plugin (for URL sync)
 npm install router6-plugin-browser
@@ -66,7 +66,7 @@ router.start((err, state) => {
 ### React Integration
 
 ```tsx
-import { RouterProvider, Link, useRoute } from "react-router6";
+import { RouterProvider, Link, useRoute } from "router6-react";
 
 function App() {
   return (
@@ -107,7 +107,7 @@ function Content() {
 | Package                                                                  | Description                                                                                     |
 | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
 | `router6`                                                                | Core router implementation — see [createRouter](./createRouter)                                 |
-| `react-router6`                                                          | React bindings — see [RouterProvider](./RouterProvider), [useRoute](./useRoute), [Link](./Link) |
+| `router6-react`                                                          | React bindings — see [RouterProvider](./RouterProvider), [useRoute](./useRoute), [Link](./Link) |
 | [`router6-plugin-browser`](./router6-plugin-browser)                     | Browser history and URL synchronization                                                         |
 | [`router6-plugin-logger`](./router6-plugin-logger)                       | Logging plugin for debugging                                                                    |
 | [`router6-plugin-persistent-params`](./router6-plugin-persistent-params) | Persist parameters across navigations                                                           |

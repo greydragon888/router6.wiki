@@ -91,7 +91,7 @@ console.log(state.path); // "/users/123"
 ### With React
 
 ```typescript
-import { useRoute } from "react-router6";
+import { useRoute } from "router6-react";
 
 function CurrentPage() {
   const { route } = useRoute();

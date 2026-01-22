@@ -13,7 +13,7 @@ This guide helps you migrate from router5 to router6. While router6 maintains AP
 npm uninstall router5 react-router5 router5-plugin-browser router5-plugin-logger router5-plugin-persistent-params
 
 # Install new packages
-npm install router6 react-router6 router6-plugin-browser router6-plugin-logger router6-plugin-persistent-params
+npm install router6 router6-react router6-plugin-browser router6-plugin-logger router6-plugin-persistent-params
 ```
 
 ### 2. Update Imports
@@ -29,7 +29,7 @@ import useRoute from "react-router5";
 // ✅ New (router6)
 import { createRouter } from "router6";
 import { browserPluginFactory } from "router6-plugin-browser";
-import { useRoute } from "react-router6";
+import { useRoute } from "router6-react";
 ```
 
 ### 3. Update Null Checks
@@ -94,7 +94,7 @@ from(router).subscribe({
 
 ---
 
-### React Bindings (react-router6)
+### React Bindings (router6-react)
 
 #### Import Changes
 
@@ -111,7 +111,7 @@ import {
   useRouter,
   useRoute,
   useRouteNode,
-} from "react-router6";
+} from "router6-react";
 ```
 
 #### Hook Changes
@@ -299,7 +299,7 @@ router.usePlugin(persistentParamsPluginFactory(["b"]));
 ### Imports
 
 - [ ] Update `router5` → `router6`
-- [ ] Update `react-router5` → `react-router6`
+- [ ] Update `react-router5` → `router6-react`
 - [ ] Update `router5-plugin-browser` → `router6-plugin-browser`
 - [ ] Update `router5-plugin-logger` → `router6-plugin-logger`
 - [ ] Update `router5-plugin-persistent-params` → `router6-plugin-persistent-params`

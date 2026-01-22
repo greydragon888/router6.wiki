@@ -160,7 +160,7 @@ const { route } = useRouteNode("users");
 ### Basic Example — Section Layout
 
 ```tsx
-import { useRouteNode } from "react-router6";
+import { useRouteNode } from "router6-react";
 
 function UsersLayout() {
   const { route, router } = useRouteNode("users");
@@ -294,11 +294,11 @@ function Good() {
 
 ## 11. Migration from router5
 
-> Comparison of `react-router6/useRouteNode` with `react-router5/useRouteNode` from master branch.
+> Comparison of `router6-react/useRouteNode` with `react-router5/useRouteNode` from master branch.
 
 ### Version Comparison
 
-|                          | Master (react-router5)                         | Current (react-router6)                        |
+|                          | Master (react-router5)                         | Current (router6-react)                        |
 | ------------------------ | ---------------------------------------------- | ---------------------------------------------- |
 | **Export**               | `export default function useRouteNode()`       | `export function useRouteNode()`               |
 | **Signature**            | `useRouteNode(nodeName: string): RouteContext` | `useRouteNode(nodeName: string): RouteContext` |
@@ -334,7 +334,7 @@ Parameter `nodeName` unchanged.
 import useRouteNode from "react-router5";
 
 // ✅ Code after migration
-import { useRouteNode } from "react-router6";
+import { useRouteNode } from "router6-react";
 ```
 
 ```tsx
@@ -401,14 +401,14 @@ if (route) {
 | Dependency       | Was                                        | Now                                  |
 | ---------------- | ------------------------------------------ | ------------------------------------ |
 | Router package   | `router5`                                  | `router6`                            |
-| React bindings   | `react-router5`                            | `react-router6`                      |
+| React bindings   | `react-router5`                            | `router6-react`                      |
 | External utility | `router5-transition-path.shouldUpdateNode` | Built-in `router.shouldUpdateNode()` |
 
 ### 4. Migration Guide
 
 #### Checklist
 
-- [ ] Replace `import useRouteNode from 'react-router5'` with `import { useRouteNode } from 'react-router6'`
+- [ ] Replace `import useRouteNode from 'react-router5'` with `import { useRouteNode } from 'router6-react'`
 - [ ] Change activity check: use `if (route)` instead of checking `route.name`
 - [ ] Replace `!== null` checks with truthiness check for `previousRoute`
 - [ ] Ensure component is wrapped in `RouterProvider`

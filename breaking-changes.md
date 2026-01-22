@@ -100,7 +100,7 @@ Internal change from Array to Set-based storage. Only affects code that relied o
 
 ---
 
-## React Bindings (react-router6)
+## React Bindings (router6-react)
 
 ### CRITICAL: Export Type Changed
 
@@ -111,7 +111,7 @@ import useRouter from "react-router5";
 import useRouteNode from "react-router5";
 
 // ✅ New
-import { useRoute, useRouter, useRouteNode } from "react-router6";
+import { useRoute, useRouter, useRouteNode } from "router6-react";
 ```
 
 ### CRITICAL: useRouteNode Behavior Changed
@@ -333,7 +333,7 @@ router.usePlugin(persistentParamsPluginFactory(["b"]));
 | Package                            | Maximum Severity | Main Changes                                   |
 | ---------------------------------- | ---------------- | ---------------------------------------------- |
 | `router6`                          | CRITICAL         | Export type, subscribe API, state types        |
-| `react-router6`                    | CRITICAL         | Export type, useRouteNode behavior, validation |
+| `router6-react`                    | CRITICAL         | Export type, useRouteNode behavior, validation |
 | `router6-plugin-browser`           | CRITICAL         | Export type, options types                     |
 | `router6-plugin-logger`            | CRITICAL         | Export type, log format                        |
 | `router6-plugin-persistent-params` | CRITICAL         | Export type, validation, double init           |

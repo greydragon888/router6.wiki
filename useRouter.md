@@ -102,7 +102,7 @@ Hook accepts no parameters.
 ### Basic Example — Button Navigation
 
 ```tsx
-import { useRouter } from "react-router6";
+import { useRouter } from "router6-react";
 
 function LogoutButton() {
   const router = useRouter();
@@ -203,11 +203,11 @@ function Good() {
 
 ## 11. Migration from router5
 
-> Comparison of `react-router6/useRouter` with `react-router5/useRouter` from master branch.
+> Comparison of `router6-react/useRouter` with `react-router5/useRouter` from master branch.
 
 ### Version Comparison
 
-|                 | Master (react-router5)                | Current (react-router6)  |
+|                 | Master (react-router5)                | Current (router6-react)  |
 | --------------- | ------------------------------------- | ------------------------ |
 | **Export**      | `export default function useRouter()` | `export const useRouter` |
 | **Signature**   | `useRouter(): Router`                 | `useRouter(): Router`    |
@@ -238,7 +238,7 @@ Hook accepts no parameters — no changes.
 import useRouter from "react-router5";
 
 // ✅ Code after migration
-import { useRouter } from "react-router6";
+import { useRouter } from "router6-react";
 ```
 
 ```tsx
@@ -267,13 +267,13 @@ function Orphan() {
 | Dependency     | Was             | Now             |
 | -------------- | --------------- | --------------- |
 | Router package | `router5`       | `router6`       |
-| React bindings | `react-router5` | `react-router6` |
+| React bindings | `react-router5` | `router6-react` |
 
 ### 4. Migration Guide
 
 #### Checklist
 
-- [ ] Replace `import useRouter from 'react-router5'` with `import { useRouter } from 'react-router6'`
+- [ ] Replace `import useRouter from 'react-router5'` with `import { useRouter } from 'router6-react'`
 - [ ] Ensure all components with `useRouter` are wrapped in `RouterProvider`
 - [ ] Remove optional chaining when calling router methods (no longer needed — router is always defined)
 - [ ] Check compatibility with new `router6` API

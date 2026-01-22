@@ -109,7 +109,7 @@ const userName = useMemo(() => route?.params?.name, [route?.params?.name]);
 ### Basic Example
 
 ```tsx
-import { useRoute } from "react-router6";
+import { useRoute } from "router6-react";
 
 function CurrentPage() {
   const { route } = useRoute();
@@ -197,11 +197,11 @@ function Good() {
 
 ## 11. Migration from router5
 
-> Comparison of `react-router6/useRoute` with `react-router5/useRoute` from master branch.
+> Comparison of `router6-react/useRoute` with `react-router5/useRoute` from master branch.
 
 ### Version Comparison
 
-|                                 | Master (react-router5)               | Current (react-router6)    |
+|                                 | Master (react-router5)               | Current (router6-react)    |
 | ------------------------------- | ------------------------------------ | -------------------------- |
 | **Export**                      | `export default function useRoute()` | `export const useRoute`    |
 | **Signature**                   | `useRoute(): RouteContext`           | `useRoute(): RouteContext` |
@@ -235,7 +235,7 @@ Hook accepts no parameters — no changes.
 import useRoute from "react-router5";
 
 // ✅ Code after migration
-import { useRoute } from "react-router6";
+import { useRoute } from "router6-react";
 ```
 
 ```tsx
@@ -283,13 +283,13 @@ if (previousRoute) {
 | Dependency     | Was             | Now             |
 | -------------- | --------------- | --------------- |
 | Router package | `router5`       | `router6`       |
-| React bindings | `react-router5` | `react-router6` |
+| React bindings | `react-router5` | `router6-react` |
 
 ### 4. Migration Guide
 
 #### Checklist
 
-- [ ] Replace `import useRoute from 'react-router5'` with `import { useRoute } from 'react-router6'`
+- [ ] Replace `import useRoute from 'react-router5'` with `import { useRoute } from 'router6-react'`
 - [ ] Add `undefined` checks for `route` (or use `?.`)
 - [ ] Replace `!== null` checks with `!== undefined` for `previousRoute`
 - [ ] Ensure component is wrapped in `RouterProvider` (otherwise will error)

@@ -9,7 +9,7 @@
 ## 2. Import and Basic Usage
 
 ```tsx
-import { BaseLink, useRouter } from "react-router6";
+import { BaseLink, useRouter } from "router6-react";
 
 function Navigation() {
   const router = useRouter();
@@ -336,7 +336,7 @@ a[data-active="true"] {
 ### Basic Example
 
 ```tsx
-import { BaseLink, useRouter } from "react-router6";
+import { BaseLink, useRouter } from "router6-react";
 
 function NavLink({ to, children }) {
   const router = useRouter();

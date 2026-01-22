@@ -9,7 +9,7 @@
 ## 2. Import and Basic Usage
 
 ```tsx
-import { ConnectedLink } from "react-router6";
+import { ConnectedLink } from "router6-react";
 
 function Navigation() {
   return (
@@ -151,7 +151,7 @@ function Navigation() {
 ### Basic Example
 
 ```tsx
-import { ConnectedLink } from "react-router6";
+import { ConnectedLink } from "router6-react";
 
 function Navigation() {
   return (
@@ -287,11 +287,11 @@ function Good() {
 
 ## 13. Migration from router5
 
-> Comparison of `react-router6/ConnectedLink` with `react-router5/ConnectedLink` from master branch.
+> Comparison of `router6-react/ConnectedLink` with `react-router5/ConnectedLink` from master branch.
 
 ### Version Comparison
 
-|                       | Master (react-router5)                | Current (react-router6)              |
+|                       | Master (react-router5)                | Current (router6-react)              |
 | --------------------- | ------------------------------------- | ------------------------------------ |
 | **Implementation**    | `withRoute(BaseLink)` (HOC)           | Function Component with `useRoute()` |
 | **Export**            | Named                                 | Named                                |
@@ -331,8 +331,8 @@ Props remain compatible:
   Checkout
 </ConnectedLink>;
 
-// ✅ In react-router6 routeOptions is filtered — use BaseLink
-import { BaseLink, useRoute } from "react-router6";
+// ✅ In router6-react routeOptions is filtered — use BaseLink
+import { BaseLink, useRoute } from "router6-react";
 
 function CheckoutLink() {
   const { router, route } = useRoute();
@@ -380,20 +380,20 @@ function CheckoutLink() {
 | Dependency     | Was               | Now               |
 | -------------- | ----------------- | ----------------- |
 | Router package | `router5`         | `router6`         |
-| React bindings | `react-router5`   | `react-router6`   |
+| React bindings | `react-router5`   | `router6-react`   |
 | Pattern        | HOC (`withRoute`) | Hook (`useRoute`) |
 
 ### 4. Migration Guide
 
 #### Checklist
 
-- [ ] Update package import from `react-router5` to `react-router6`
+- [ ] Update package import from `react-router5` to `router6-react`
 - [ ] If `routeOptions` was used in `ConnectedLink` — switch to `BaseLink`
 - [ ] If `withRoute` HOC was used — replace with `useRoute()` hook
 
 #### Step-by-Step Migration
 
-1. **Update imports**: Replace `react-router5` with `react-router6`
+1. **Update imports**: Replace `react-router5` with `router6-react`
 2. **Check routeOptions**: If used — switch to `BaseLink`
 3. **Replace HOC**: `withRoute` → `useRoute()` hook
 

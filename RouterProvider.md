@@ -9,7 +9,7 @@
 ## 2. Import and Basic Usage
 
 ```tsx
-import { RouterProvider } from "react-router6";
+import { RouterProvider } from "router6-react";
 import { createRouter } from "router6";
 
 const router = createRouter([
@@ -173,7 +173,7 @@ Component does not generate its own events. All routing events are handled via `
 
 ```tsx
 import { createRouter } from "router6";
-import { RouterProvider } from "react-router6";
+import { RouterProvider } from "router6-react";
 
 const router = createRouter([
   { name: "home", path: "/" },
@@ -196,7 +196,7 @@ function App() {
 ```tsx
 import { createRouter } from "router6";
 import { browserPlugin } from "router6-plugin-browser";
-import { RouterProvider } from "react-router6";
+import { RouterProvider } from "router6-react";
 
 const router = createRouter(routes);
 
@@ -218,7 +218,7 @@ function App() {
 ```tsx
 import { useMemo, useEffect } from "react";
 import { createRouter } from "router6";
-import { RouterProvider } from "react-router6";
+import { RouterProvider } from "router6-react";
 
 function App() {
   const router = useMemo(() => createRouter(routes), []);
@@ -338,11 +338,11 @@ function Good() {
 
 ## 13. Migration from router5
 
-> Comparison of `react-router6/RouterProvider` with `react-router5/RouterProvider` from master branch.
+> Comparison of `router6-react/RouterProvider` with `react-router5/RouterProvider` from master branch.
 
 ### Version Comparison
 
-|                          | Master (react-router5)                  | Current (react-router6)           |
+|                          | Master (react-router5)                  | Current (router6-react)           |
 | ------------------------ | --------------------------------------- | --------------------------------- |
 | **Export**               | `export default class RouterProvider`   | `export const RouterProvider: FC` |
 | **Component type**       | Class Component (`React.PureComponent`) | Function Component                |
@@ -374,7 +374,7 @@ Props unchanged:
 import RouterProvider from "react-router5";
 
 // ✅ Code after migration
-import { RouterProvider } from "react-router6";
+import { RouterProvider } from "router6-react";
 ```
 
 ```tsx
@@ -426,14 +426,14 @@ if (previousRoute) {
 | Dependency     | Was                            | Now                               |
 | -------------- | ------------------------------ | --------------------------------- |
 | Router package | `router5`                      | `router6`                         |
-| React bindings | `react-router5`                | `react-router6`                   |
+| React bindings | `react-router5`                | `router6-react`                   |
 | React API      | `PureComponent`, `forceUpdate` | `useMemo`, `useSyncExternalStore` |
 
 ### 4. Migration Guide
 
 #### Checklist
 
-- [ ] Replace `import RouterProvider from 'react-router5'` with `import { RouterProvider } from 'react-router6'`
+- [ ] Replace `import RouterProvider from 'react-router5'` with `import { RouterProvider } from 'router6-react'`
 - [ ] Replace `previousRoute !== null` checks with truthiness check
 - [ ] Update router type from `router5.Router` to `router6.Router`
 - [ ] Remove SSR-specific workarounds (if any)
