@@ -29,41 +29,18 @@ router.usePlugin(loggerPluginFactory());
 router.usePlugin(loggerPlugin);
 ```
 
-## 3. Configuration Options
+## 3. Default Behavior
 
-The plugin uses default configuration from `DEFAULT_CONFIG`. All logging is done via native `console` methods.
+The plugin uses fixed default configuration:
 
-| Option                | Type       | Default                   | Description                                                       |
-| --------------------- | ---------- | ------------------------- | ----------------------------------------------------------------- |
-| `level`               | `LogLevel` | `"all"`                   | Logging level: `"all"`, `"transitions"`, `"errors"`, `"none"`     |
-| `usePerformanceMarks` | `boolean`  | `false`                   | Create Performance API marks/measures for DevTools                |
-| `showTiming`          | `boolean`  | `true`                    | Show transition execution time                                    |
-| `showParamsDiff`      | `boolean`  | `true`                    | Show diff of changed parameters when navigating within same route |
-| `context`             | `string`   | `"router6-plugin-logger"` | Context for logger (useful with multiple routers)                 |
+| Behavior         | Default                   | Description                                               |
+| ---------------- | ------------------------- | --------------------------------------------------------- |
+| Timing           | Enabled                   | Shows transition execution time (μs/ms)                   |
+| Params diff      | Enabled                   | Shows diff of changed parameters within same route        |
+| Context prefix   | `"router6-plugin-logger"` | All messages prefixed with context                        |
+| Console grouping | Enabled                   | Groups transition messages using `console.group`          |
 
-### Types
-
-```typescript
-type LogLevel = "all" | "transitions" | "errors" | "none";
-
-interface LoggerPluginConfig {
-  usePerformanceMarks?: boolean;
-  level?: LogLevel;
-  showTiming?: boolean;
-  showParamsDiff?: boolean;
-  context?: string;
-}
-```
-
-### Configuration Examples
-
-```typescript
-// Minimal configuration (all default values)
-router.usePlugin(loggerPluginFactory());
-
-// With ready-made instance
-router.usePlugin(loggerPlugin);
-```
+**Note**: Current implementation does not support runtime configuration. All behavior is fixed.
 
 ## 4. Lifecycle Hooks
 
@@ -71,8 +48,8 @@ The plugin implements **all** lifecycle hooks:
 
 | Hook                  | Implemented | Description                                                   |
 | --------------------- | ----------- | ------------------------------------------------------------- |
-| `onStart`             | ✅          | Logs "Router started", creates performance mark               |
-| `onStop`              | ✅          | Logs "Router stopped", creates measure router:lifetime        |
+| `onStart`             | ✅          | Logs "Router started"                                         |
+| `onStop`              | ✅          | Logs "Router stopped", closes open groups                     |
 | `onTransitionStart`   | ✅          | Opens console.group, logs transition start, shows params diff |
 | `onTransitionSuccess` | ✅          | Logs success with timing, closes group                        |
 | `onTransitionError`   | ✅          | Logs error with code and timing, closes group                 |
@@ -83,44 +60,34 @@ The plugin implements **all** lifecycle hooks:
 
 #### onStart
 
-- Creates performance mark `router:start`
 - Logs "Router started"
 
 #### onStop
 
 - Closes open console groups
-- Creates performance mark `router:stop`
-- Creates measure `router:lifetime` between start and stop
 - Logs "Router stopped"
 
 #### onTransitionStart
 
 - Opens console.group "Router transition"
 - Records start time for timing
-- Creates mark `router:transition-start:{from}→{to}`
 - Logs "Transition: {from} → {to}" with from/to objects
 - Calls logParamsDiff if route hasn't changed
 
 #### onTransitionSuccess
 
-- Creates mark `router:transition-end:{label}`
-- Creates measure `router:transition:{label}`
 - Logs "Transition success (X.XXms)"
 - Closes console.group
 - Resets timing
 
 #### onTransitionCancel
 
-- Creates mark `router:transition-cancel:{label}`
-- Creates measure `router:transition-cancelled:{label}`
 - Logs warning "Transition cancelled (X.XXms)"
 - Closes console.group
 - Resets timing
 
 #### onTransitionError
 
-- Creates mark `router:transition-error:{label}`
-- Creates measure `router:transition-failed:{label}`
 - Logs error "Transition error: {code} (X.XXms)" with error/stack
 - Closes console.group
 - Resets timing
@@ -159,13 +126,6 @@ The plugin **does not extend** the Router interface. It's a purely observational
 - **console.error**: For transition errors
 - **console.group / console.groupEnd**: Grouping transition messages
 
-### Performance API
-
-When `usePerformanceMarks` is enabled:
-
-- **performance.mark()**: Creating marks
-- **performance.measure()**: Creating measurements between marks
-
 ### Console Groups Logic
 
 - Group opens on `onTransitionStart`
@@ -187,15 +147,15 @@ Logger plugin is usually registered first to capture all events:
 
 ```typescript
 router.usePlugin(loggerPluginFactory()); // First
-router.usePlugin(browserPluginFactory());
-router.usePlugin(persistentParamsPluginFactory(["lang"]));
+router.usePlugin(browserPlugin());
+router.usePlugin(persistentParamsPlugin(["lang"]));
 ```
 
 ## 8. Behavior
 
 ### Main Scenarios
 
-- **Router start/stop**: Logged with performance marks
+- **Router start/stop**: Logged with context prefix
 - **Transition success**: Logged with timing and states
 - **Transition error**: Logged with error code, stack trace and timing
 - **Transition cancel**: Logged as warning with timing
@@ -237,35 +197,10 @@ Removed: {"oldParam": "value"}
 ## 9. Limitations and Known Issues
 
 - **Production**: Recommended to disable in production for performance
-- **Level configuration**: In current implementation level is not used (always logs everything)
-- **usePerformanceMarks**: Disabled by default, requires explicit enabling
+- **No runtime configuration**: All behavior is fixed at compile time
 - **Shallow diff**: Params diff performs only shallow comparison
 
-## 10. Performance Marks and Measures
-
-When `usePerformanceMarks: true`:
-
-### Marks
-
-| Mark                                   | When Created               |
-| -------------------------------------- | -------------------------- |
-| `router:start`                         | On router start            |
-| `router:stop`                          | On router stop             |
-| `router:transition-start:{from}→{to}`  | On transition start        |
-| `router:transition-end:{from}→{to}`    | On successful completion   |
-| `router:transition-cancel:{from}→{to}` | On transition cancellation |
-| `router:transition-error:{from}→{to}`  | On transition error        |
-
-### Measures
-
-| Measure                               | Start            | End               |
-| ------------------------------------- | ---------------- | ----------------- |
-| `router:lifetime`                     | router:start     | router:stop       |
-| `router:transition:{label}`           | transition-start | transition-end    |
-| `router:transition-cancelled:{label}` | transition-start | transition-cancel |
-| `router:transition-failed:{label}`    | transition-start | transition-error  |
-
-## 11. Usage Examples
+## 10. Usage Examples
 
 ### Basic Example
 
@@ -304,31 +239,6 @@ router.navigate("users.view", { id: "456" });
 //   [router6-plugin-logger] Transition success (0.08ms) {to: {...}, from: {...}}
 ```
 
-### With Performance API
-
-```typescript
-import { createRouter } from "router6";
-import { loggerPluginFactory } from "router6-plugin-logger";
-
-const router = createRouter(routes);
-
-// Performance marks visible in DevTools Performance tab
-router.usePlugin(loggerPluginFactory());
-// Note: usePerformanceMarks is enabled via DEFAULT_CONFIG
-
-router.start();
-router.navigate("users");
-router.stop();
-
-// In DevTools Performance tab you'll see:
-// - router:start
-// - router:transition-start:home→users
-// - router:transition-end:home→users
-// - router:transition:home→users (measure)
-// - router:stop
-// - router:lifetime (measure)
-```
-
 ### Backward Compatibility
 
 ```typescript
@@ -338,43 +248,40 @@ import { loggerPlugin } from "router6-plugin-logger";
 router.usePlugin(loggerPlugin);
 ```
 
-## 12. Internal Structure
+## 11. Internal Structure
 
 ### Modules
 
-| Module                          | Purpose                                              |
-| ------------------------------- | ---------------------------------------------------- |
-| `plugin.ts`                     | Main plugin logic                                    |
-| `types.ts`                      | TypeScript types                                     |
-| `constants.ts`                  | DEFAULT_CONFIG                                       |
-| `internal/console-groups.ts`    | Console.group management                             |
-| `internal/formatting.ts`        | Route names and timing formatting                    |
-| `internal/params-diff.ts`       | Calculating and logging params diff                  |
-| `internal/performance-marks.ts` | Performance API wrapper                              |
-| `internal/timing.ts`            | High-resolution timing (performance.now or Date.now) |
+| Module                       | Purpose                                              |
+| ---------------------------- | ---------------------------------------------------- |
+| `plugin.ts`                  | Main plugin logic                                    |
+| `types.ts`                   | TypeScript types (internal)                          |
+| `constants.ts`               | DEFAULT_CONFIG                                       |
+| `internal/console-groups.ts` | Console.group management                             |
+| `internal/formatting.ts`     | Route names and timing formatting                    |
+| `internal/params-diff.ts`    | Calculating and logging params diff                  |
+| `internal/timing.ts`         | High-resolution timing (performance.now or Date.now) |
 
 ### Exports
 
 ```typescript
 // Public API
 export { loggerPluginFactory, loggerPlugin } from "./plugin";
-export type { LoggerPluginConfig, LogLevel } from "./types";
 ```
 
 ---
 
-## 13. Migration from router5
+## 12. Migration from router5
 
 > Comparison of plugin versions (master → current).
 
 ### Version Comparison
 
-|                       | Master                                  | Current                                              |
-| --------------------- | --------------------------------------- | ---------------------------------------------------- |
-| **Factory signature** | `loggerPlugin` (constant PluginFactory) | `loggerPluginFactory()` + `loggerPlugin`             |
-| **Options**           | None                                    | `LoggerPluginConfig` (5 options)                     |
-| **Export**            | `export default loggerPlugin`           | `export { loggerPluginFactory, loggerPlugin }`       |
-| **Structure**         | Single file index.ts                    | Modular structure (plugin.ts, types.ts, internal/\*) |
+|                       | Master                                  | Current                                        |
+| --------------------- | --------------------------------------- | ---------------------------------------------- |
+| **Factory signature** | `loggerPlugin` (constant PluginFactory) | `loggerPluginFactory()` + `loggerPlugin`       |
+| **Export**            | `export default loggerPlugin`           | `export { loggerPluginFactory, loggerPlugin }` |
+| **Structure**         | Single file index.ts                    | Modular structure (plugin.ts, internal/\*)     |
 
 ### 1. Breaking Changes
 
@@ -407,33 +314,20 @@ router.usePlugin(loggerPluginFactory());
 
 ### 2. Implementation Changes
 
-#### New Options
-
-- **usePerformanceMarks** (`boolean`, default: `false`): Create Performance API marks/measures
-- **level** (`LogLevel`, default: `"all"`): Logging level
-- **showTiming** (`boolean`, default: `true`): Show execution time
-- **showParamsDiff** (`boolean`, default: `true`): Show params diff
-- **context** (`string`, default: `"router6-plugin-logger"`): Context for logger
-
-#### Removed Options
-
-- None (master had no options)
-
 #### Lifecycle Hook Changes
 
-| Hook                  | Master                                      | Current         | Change                                                     |
-| --------------------- | ------------------------------------------- | --------------- | ---------------------------------------------------------- |
-| `onStart`             | ❌ Not implemented (logging in constructor) | ✅ Implemented  | Added hook, Performance mark                               |
-| `onStop`              | ✅ `console.info("Router stopped")`         | ✅ Restructured | + Performance mark/measure, context prefix                 |
-| `onTransitionStart`   | ✅ Basic log                                | ✅ Extended     | + Timing, params diff, Performance marks, improved format  |
-| `onTransitionSuccess` | ✅ `console.log("Transition success")`      | ✅ Extended     | + Timing, Performance marks, states in object              |
-| `onTransitionCancel`  | ✅ `console.warn("Transition cancelled")`   | ✅ Extended     | + Timing, Performance marks, states                        |
-| `onTransitionError`   | ✅ `console.warn("...code")`                | ✅ Extended     | + Timing, Performance marks, stack trace, console.error    |
-| `teardown`            | ❌ Not implemented                          | ✅ Added        | Closing groups, resetting timing                           |
+| Hook                  | Master                                      | Current         | Change                                                    |
+| --------------------- | ------------------------------------------- | --------------- | --------------------------------------------------------- |
+| `onStart`             | ❌ Not implemented (logging in constructor) | ✅ Implemented  | Added hook                                                |
+| `onStop`              | ✅ `console.info("Router stopped")`         | ✅ Restructured | + context prefix                                          |
+| `onTransitionStart`   | ✅ Basic log                                | ✅ Extended     | + Timing, params diff, improved format                    |
+| `onTransitionSuccess` | ✅ `console.log("Transition success")`      | ✅ Extended     | + Timing, states in object                                |
+| `onTransitionCancel`  | ✅ `console.warn("Transition cancelled")`   | ✅ Extended     | + Timing, states                                          |
+| `onTransitionError`   | ✅ `console.warn("...code")`                | ✅ Extended     | + Timing, stack trace, console.error                      |
+| `teardown`            | ❌ Not implemented                          | ✅ Added        | Closing groups, resetting timing                          |
 
 #### New Features
 
-- **Performance API integration**: Marks and measures for DevTools Performance tab
 - **Timing measurement**: Transition execution time with adaptive units (μs/ms)
 - **Params diff**: Showing parameter changes when navigating within same route
 - **Context prefix**: All messages prefixed with `[router6-plugin-logger]`
@@ -450,7 +344,6 @@ router.usePlugin(loggerPluginFactory());
 #### Performance Improvements
 
 - **Lazy group detection**: console.group support check once on creation
-- **Performance API conditional**: Support check once, not on every call
 
 ### 3. Dependency Changes
 
@@ -466,7 +359,6 @@ router.usePlugin(loggerPluginFactory());
 - [ ] Or use factory: `import { loggerPluginFactory } from "router6-plugin-logger"`
 - [ ] Account for log format change (context at message start)
 - [ ] Account for new timing messages
-- [ ] If Performance API needed, pass options
 
 #### Step-by-Step Migration
 
@@ -496,23 +388,13 @@ router.usePlugin(loggerPluginFactory());
    // "[router6-plugin-logger] Transition: home → users"
    ```
 
-3. **Use new features (optional)**
-   ```typescript
-   // Performance marks now enabled by default in DEFAULT_CONFIG
-   // Timing shown by default
-   // Params diff shown by default
-   ```
-
 ### 5. Summary
 
 | Category         | Status                              |
 | ---------------- | ----------------------------------- |
 | Breaking Changes | CRITICAL (import)                   |
-| New options      | ✅ 5 options                        |
-| Removed options  | ➖ None                             |
 | Hook changes     | ✅ Significant (all hooks extended) |
 | New hooks        | ✅ onStart, teardown                |
 | Optimizations    | ✅ Lazy detection                   |
-| Performance API  | ✅ Full integration                 |
 
 > **Maximum severity**: CRITICAL — Import change required

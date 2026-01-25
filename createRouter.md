@@ -139,7 +139,7 @@ const router = createRouter(routes, {
 - **Description**: Fully configured router instance
 - **Router methods**:
   - Lifecycle: `start()`, `stop()`, `isStarted()`, `isActive()`
-  - Navigation: `navigate()`, `navigateToDefault()`, `cancel()`
+  - Navigation: `navigate()`, `navigateToDefault()` (both return cancel function)
   - State: `getState()`, `setState()`, `makeState()`
   - Routes: `addRoute()`, `buildPath()`, `matchPath()`, `isActiveRoute()`
   - Events: `addEventListener()`, `removeEventListener()`, `subscribe()`
@@ -265,7 +265,6 @@ expect(router.getOptions().allowNotFound).toBe(true); // Default value
 | **routes parameter** | `Route[] \| RouteNode`   | `Route[]` only                           |
 | **config storage**   | `router.config` (public) | `router[CONFIG_SYMBOL]` (private Symbol) |
 | **export**           | `export default`         | `export const` (named export)            |
-| **logger config**    | Not available            | `options.logger` with validation         |
 | **Options format**   | Old (see below)          | New simplified                           |
 
 ### Breaking Changes
